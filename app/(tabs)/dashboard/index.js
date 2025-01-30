@@ -35,8 +35,8 @@ import generatePdf from "../../../components/generatePdf";
 import getJurnalData from "../../../components/getJurnalData";
 
 const dashboard = () => {
-    const [storageData, setStorageData] = useState({ accessToken: null, id: null, name: null, nip: null, mapel: null, sekolah: null, foto: null, email: null, created_at: null, updated_at: null });
-    const { accessToken, id, name, nip, mapel, sekolah, foto, email, created_at, updated_at } = storageData;
+    const [storageData, setStorageData] = useState({ accessToken: null, id: null, nama: null, nip: null, mata_pelajaran: null, sekolah: null, foto_profil: null, created_at: null, updated_at: null });
+    const { accessToken, id, nama, nip, mata_pelajaran, sekolah, foto_profil, created_at, updated_at } = storageData;
     
     const [isLoading, setIsLoading] = useState(false);
     const [isReload, setIsReload] = useState(false);
@@ -76,7 +76,7 @@ const dashboard = () => {
 
     const onUnduhJurnal = async () => {
         setUnduhJurnalShow(false);
-        await generatePdf(foto, name, nip, mapel, jurnal, semester, tahunPelajaran, sekolah);
+        await generatePdf(foto_profil, nama, nip, mata_pelajaran, jurnal, semester, tahunPelajaran, sekolah);
         return 1;
     };
 
@@ -84,9 +84,9 @@ const dashboard = () => {
         <SafeAreaProvider>
             <View style={styles.container}>
                 <View style={styles.user_container}>
-                    <Image source={`${process.env.EXPO_PUBLIC_API_URL}/uploads/foto/${foto || "User_Profile.png"}`} style={styles.user_image} />
+                    <Image source={`${process.env.EXPO_PUBLIC_API_URL}/storage/profile-picture/${foto_profil || "User_Profile.png"}`} style={styles.user_image} />
                     <View style={styles.user_info}>
-                        <Text style={styles.user_name}>{name || `User #${id}`}</Text>
+                        <Text style={styles.user_name}>{nama || `User #${id}`}</Text>
                         <View style={styles.user_line}></View>
                         <Text style={styles.user_nip}>{nip}</Text>
                     </View>
@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
     user_name: {
         color: "#FFF",
         fontSize: 20,
-        fontWeight: "900",
+        fontWeight: "700",
     },
     user_nip: {
         color: "#FFF",
@@ -271,7 +271,7 @@ const styles = StyleSheet.create({
     },
     modal_title: {
         fontSize: 20,
-        fontWeight: "900",
+        fontWeight: "700",
     },
     input_group: {
         backgroundColor: "#EAEAEA",
@@ -305,7 +305,7 @@ const styles = StyleSheet.create({
     },
     jurnal_button_unduh_text: {
         fontSize: 15,
-        fontWeight: "900",
+        fontWeight: "700",
         color: "#FFF",
         width: "100%",
         textAlign: "center",
