@@ -4,24 +4,22 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 const fetchFromAsyncStorage = async () => {
     const fetchAccessToken = await AsyncStorage.getItem("accessToken");
     const fetchId = await AsyncStorage.getItem("id");
-    const fetchName = await AsyncStorage.getItem("name");
+    const fetchNama = await AsyncStorage.getItem("nama");
     const fetchNip = await AsyncStorage.getItem("nip");
-    const fetchMapel = await AsyncStorage.getItem("mapel");
+    const fetchMataPelajaran = await AsyncStorage.getItem("mata_pelajaran");
     const fetchSekolah = await AsyncStorage.getItem("sekolah");
-    const fetchFoto = await AsyncStorage.getItem("foto");
-    const fetchEmail = await AsyncStorage.getItem("email");
+    const fetchFotoProfil = await AsyncStorage.getItem("foto_profil");
     const fetchCreated_at = await AsyncStorage.getItem("created_at");
     const fetchUpdated_at = await AsyncStorage.getItem("updated_at");
 
     return {
         accessToken: fetchAccessToken,
         id: fetchId,
-        name: fetchName,
+        nama: fetchNama,
         nip: fetchNip,
-        mapel: fetchMapel,
+        mata_pelajaran: fetchMataPelajaran,
         sekolah: fetchSekolah,
-        foto: fetchFoto,
-        email: fetchEmail,
+        foto_profil: fetchFotoProfil,
         created_at: fetchCreated_at,
         updated_at: fetchUpdated_at,
     };
