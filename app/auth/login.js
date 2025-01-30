@@ -53,7 +53,7 @@ const login = () => {
         await axios.post(`${process.env.EXPO_PUBLIC_API_URL}/api/user/login`, formData).then((res) => {
             setIsLoading(false);
 
-            AsyncStorage.setItem("accessToken", res.data.user.accessToken || "");
+            AsyncStorage.setItem("accessToken", res.data.accessToken || "");
             AsyncStorage.setItem("id", res.data.user.id.toString() || "");
             AsyncStorage.setItem("name", res.data.user.name || "");
             AsyncStorage.setItem("nip", res.data.user.nip || "");
